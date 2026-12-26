@@ -1,4 +1,4 @@
-# Low-Latency C++20 Limit Order Book & Real-Time Market Feed (`cpp-limit-order-book`)
+# realtime-orderbook-stream
 
 A zero-allocation **C++20 Limit Order Book (LOB)** and live WebSocket market-data engine. It combines an **L3 Price–Time (FIFO) matching core** with a **synchronized L2 order-book reconstructor**, live executed trade tape (`@aggTrade`), dynamic multi-currency FX conversion (`INR`, `USD`, `EUR`, `GBP`, `JPY`, etc.), and structured `.csv` tick export for quantitative research.
 
@@ -49,11 +49,12 @@ A zero-allocation **C++20 Limit Order Book (LOB)** and live WebSocket market-dat
 ## Project Structure
 
 ```text
-.
+realtime-orderbook-stream/
 ├── order_book.hpp   # L3/L2 OrderBook, Order, LimitLevel, and Trade declarations
 ├── order_book.cpp   # Matching engine, intrusive list ops, and L2 delta application
 ├── ws_feed.cpp      # Boost.Beast TLS WebSocket + REST sync, FX rates, and CSV writer
 ├── Makefile         # Release (-O3), Debug (ASan/UBSan), and run targets
+├── .gitignore       # Ignores compiled binaries, object files, and scratch CSV logs
 └── README.md
 ```
 
@@ -141,4 +142,3 @@ BID: ₹45,85,556.17 (7.90730) | ASK: ₹45,85,557.10 (0.12997) | Spread: ₹0.9
 - [ ] Add live Order-Book Imbalance (OBI) and volume-weighted microprice signals.
 - [ ] Add a local WebSocket broadcaster (`ws://127.0.0.1:8765`) for real-time browser visualization.
 - [ ] Add nanosecond latency benchmarking (`p50` / `p99` / `p99.9` per book update).
-
