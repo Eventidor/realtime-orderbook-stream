@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # realtime-orderbook-stream
 
 A low-latency **C++20 Limit Order Book (LOB)** and live WebSocket market-data engine. It pairs an **L3 Price–Time (FIFO) matching engine** with a **synchronized L2 order-book reconstructor**, live trade execution tape, dynamic multi-currency FX conversion (`INR`, `USD`, `EUR`, `GBP`, `JPY`, etc.), and structured `.csv` tick export.
@@ -24,7 +23,7 @@ realtime-orderbook-stream/
 
 ## Build
 
-Install dependencies (Debian / Ubuntu / Kali):
+Install dependencies (Debian / Ubuntu ):
 ```bash
 sudo apt update && sudo apt install -y g++ make libboost-dev libssl-dev nlohmann-json3-dev
 ```
@@ -85,5 +84,4 @@ BID: ₹45,85,556.17 (8.13765) | ASK: ₹45,85,557.10 (0.13204) | Spread: ₹0.9
 | `spread` | Best ask minus best bid (`BOOK` rows) |
 | `trade_price` / `trade_qty` | Execution fill price and quantity (`TRADE` rows) |
 | `total_value` | Trade notional value (`trade_price * trade_qty`) |
-EOF
 
